@@ -1,43 +1,48 @@
+"use client";
+
 import { FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import { SiTiktok } from "react-icons/si";
+import Reveal from "@/components/Reveal";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import type { MessageKey } from "@/i18n/messages";
 
-const footerLinks = [
-  { href: "#about", label: "About us" },
-  { href: "#services", label: "Stories" },
-  { href: "#services", label: "Collections" },
-  { href: "#contact", label: "Contact" },
+const footerLinkKeys: { href: string; labelKey: MessageKey }[] = [
+  { href: "#packages", labelKey: "packagesLabel" },
+  { href: "#services", labelKey: "footerStories" },
+  { href: "#services", labelKey: "footerCollections" },
+  { href: "#contact", labelKey: "contact" },
 ];
 
 export default function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="relative flex min-h-[82vh] flex-col overflow-hidden border-t border-background/10 bg-ink px-5 pt-20 text-background md:px-[26px] md:pt-24">
-      <div className="flex items-start justify-between gap-10">
+      <Reveal className="flex items-start justify-between gap-10">
         <nav className="flex flex-col gap-3">
-          {footerLinks.map((link) => (
+          {footerLinkKeys.map((link) => (
             <a
-              key={link.label}
+              key={link.labelKey}
               href={link.href}
               className="text-2xl font-normal uppercase tracking-[-0.035em] transition-opacity hover:opacity-50 md:text-3xl"
             >
-              {link.label}
+              {t(link.labelKey)}
             </a>
           ))}
         </nav>
 
-        <div className="hidden text-right text-[9px] uppercase tracking-[0.1em] text-background/45 md:block">
-          <p>Email</p>
+        <div className="hidden text-right text-xs uppercase tracking-[0.1em] text-background/55 md:block">
+          <p>{t("contactNumberLabel")}</p>
           <a
-            href="mailto:hello@dncweedings.com"
-            className="mt-2 block normal-case tracking-normal text-background/75"
+            href="tel:+381601234567"
+            className="mt-2 block text-xl font-light normal-case tracking-[-0.03em] text-background transition-opacity hover:opacity-50 md:text-2xl"
           >
-            hello@dncweedings.com
+            +381 60 123 4567
           </a>
         </div>
-      </div>
+      </Reveal>
 
-      <div className="mt-auto flex flex-col gap-5 pt-16 text-[8px] uppercase tracking-[0.08em] text-background/35 md:flex-row md:items-center md:justify-between">
-        <p>Copyright © 2026. All rights reserved.</p>
-
+      <div className="mt-auto flex flex-col gap-5 pt-16 text-[8px] uppercase tracking-[0.08em] text-background/35 md:flex-row md:items-center md:justify-center">
         <div className="flex items-center gap-5 text-background/55">
           <a href="#" aria-label="Instagram">
             <FaInstagram className="size-5" />
@@ -49,11 +54,6 @@ export default function Footer() {
             <SiTiktok className="size-5" />
           </a>
         </div>
-
-        <div className="flex gap-5">
-          <a href="#">Terms & conditions</a>
-          <a href="#">Privacy policy</a>
-        </div>
       </div>
 
       <div className="-mx-5 mt-8 overflow-hidden md:-mx-[26px]">
@@ -62,9 +62,9 @@ export default function Footer() {
             <p
               key={copy}
               aria-hidden={copy === 1}
-              className="translate-y-[0.16em] whitespace-nowrap pr-[0.12em] text-[clamp(6.5rem,23vw,21rem)] font-black uppercase leading-[0.7] tracking-[-0.09em]"
+              className="translate-y-[0.16em] whitespace-nowrap pr-[0.35em] text-[clamp(6.5rem,23vw,21rem)] font-black uppercase leading-[0.7] tracking-[-0.09em]"
             >
-              DNC Weddings&nbsp;—&nbsp;
+              DNC Weddings
             </p>
           ))}
         </div>

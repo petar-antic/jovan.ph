@@ -25,9 +25,8 @@ export default function Header() {
   const langRef = useRef<HTMLDivElement>(null);
 
   const navLinks = [
-    { href: "#about", label: t("about") },
+    { href: "#packages", label: t("packagesLabel") },
     { href: "#services", label: t("portfolio") },
-    { href: "#services", label: t("services") },
     { href: "#contact", label: t("contact") },
   ];
 
@@ -105,17 +104,17 @@ export default function Header() {
           animate={menuOpen ? "hidden" : "show"}
           variants={fadeUp}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className={`justify-self-start text-xl font-black tracking-[-0.08em] md:text-2xl ${
+          className={`justify-self-start text-2xl font-black tracking-[-0.08em] md:text-3xl ${
             menuOpen ? "pointer-events-none" : ""
           }`}
-          aria-label="DNC Weddings home"
+          aria-label={t("homeAria")}
         >
           DNC
         </motion.a>
 
         <nav
           className="hidden items-center gap-8 md:flex lg:gap-10"
-          aria-label="Main"
+          aria-label={t("mainNav")}
         >
           {navLinks.map((link, index) => (
             <motion.a
@@ -130,7 +129,7 @@ export default function Header() {
                 delay: 0.18 + index * 0.08,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="text-[10px] uppercase tracking-[0.14em] underline-offset-4 transition-[text-decoration-color] hover:underline lg:text-xs"
+              className="text-[10px] uppercase tracking-[0.14em] relative py-1 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100 md:text-xs lg:text-sm"
             >
               {link.label}
             </motion.a>
@@ -138,7 +137,7 @@ export default function Header() {
         </nav>
 
         <div
-          className={`col-start-3 flex items-center justify-self-end gap-4 ${
+          className={`col-start-3 flex items-center justify-self-end gap-4 md:gap-5 ${
             menuOpen ? "pointer-events-none opacity-0" : ""
           }`}
         >
@@ -156,8 +155,8 @@ export default function Header() {
           >
             <button
               type="button"
-              className="flex items-center gap-1 text-[10px] uppercase tracking-[0.14em] md:text-xs"
-              aria-label="Language"
+              className="flex items-center gap-1 text-xs uppercase tracking-[0.14em] md:text-sm"
+              aria-label={t("language")}
               aria-expanded={langOpen}
               aria-haspopup="listbox"
               onClick={() => setLangOpen((open) => !open)}
@@ -243,7 +242,7 @@ export default function Header() {
             id="fullscreen-menu"
             role="dialog"
             aria-modal="true"
-            aria-label="Main menu"
+            aria-label={t("mainMenu")}
             initial={{ x: "-100%" }}
             animate={{ x: 0 }}
             exit={{ x: "-100%" }}
@@ -269,7 +268,7 @@ export default function Header() {
 
                 <nav
                   className="absolute left-1/2 top-1/2 flex w-[72%] max-w-sm -translate-x-1/2 -translate-y-1/2 flex-col gap-3"
-                  aria-label="Menu navigation"
+                  aria-label={t("menuNav")}
                 >
                   {navLinks.map((link, index) => (
                     <motion.a
@@ -291,10 +290,10 @@ export default function Header() {
 
                 <div className="mt-auto flex w-full flex-col items-center pb-2 text-center">
                   <a
-                    href="mailto:hello@dncweedings.com"
+                    href="tel:+381601234567"
                     className="block text-[10px] text-ink transition-opacity hover:opacity-60"
                   >
-                    hello@dncweedings.com
+                    +381 60 123 4567
                   </a>
 
                   <div className="mt-5 flex items-center justify-center gap-5 text-ink">

@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
 const quoteFont = Dancing_Script({
-  weight: ["500", "600"],
+  weight: ["500", "600", "700"],
   subsets: ["latin", "latin-ext"],
 });
 
@@ -17,12 +17,10 @@ type HeroProps = {
 function BlackFrame({
   className,
   image,
-  caption,
   delay = 0,
 }: {
   className?: string;
   image?: { src: string; alt: string };
-  caption: string;
   delay?: number;
 }) {
   return (
@@ -46,9 +44,6 @@ function BlackFrame({
           priority
         />
       ) : null}
-      <p className="absolute bottom-4 left-4 z-10 text-[11px] leading-none tracking-[-0.01em] text-background md:bottom-5 md:left-5 md:text-sm">
-        {caption}
-      </p>
     </motion.div>
   );
 }
@@ -71,26 +66,23 @@ export default function Hero({ header }: HeroProps) {
             ease: [0.22, 1, 0.36, 1],
           }}
         >
-          <span className="translate-y-[0.12em]">DNC</span>
-          <span className="ml-[0.08em] translate-y-[0.12em] text-[0.72em] tracking-[-0.03em]">
-            Weddings
-          </span>
+          <span className="translate-y-[0.08em]">DNC</span>
+          <span className="ml-[0.08em] translate-y-[0.08em]">Weddings</span>
         </motion.h1>
 
         <div className="relative mt-3 grid grid-cols-1 items-stretch gap-6 md:mt-4 md:grid-cols-2 md:gap-8 lg:gap-10">
           <BlackFrame
             delay={0}
             className="aspect-[3/5] w-full"
-            caption={t("momentsInMotion")}
             image={{
               src: "/photos/JovanPh-44.JPG",
-              alt: "Bride and groom in a stone corridor",
+              alt: t("heroImageAlt1"),
             }}
           />
 
           <div className="flex h-full flex-col gap-5 md:gap-6">
             <motion.p
-              className={`${quoteFont.className} shrink-0 self-start text-left text-2xl font-semibold leading-none text-ink md:text-3xl lg:text-4xl`}
+              className={`${quoteFont.className} shrink-0 self-start text-left text-4xl font-semibold leading-tight tracking-normal text-ink md:mt-[0.3em] md:text-5xl lg:mt-[0.4em] lg:text-6xl`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{
@@ -105,10 +97,9 @@ export default function Hero({ header }: HeroProps) {
             <BlackFrame
               delay={0.25}
               className="min-h-[18rem] w-full flex-1 md:min-h-0"
-              caption={t("momentsInMotion")}
               image={{
                 src: "/photos/JovanPh-315.JPG",
-                alt: "Bride and groom with foreheads touching",
+                alt: t("heroImageAlt2"),
               }}
             />
           </div>

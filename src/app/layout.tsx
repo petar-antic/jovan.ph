@@ -15,9 +15,9 @@ const displaySerif = Libre_Bodoni({
 });
 
 export const metadata: Metadata = {
-  title: "DNC Weddings | Wedding Photography",
+  title: "DNC Weddings | Venčana fotografija",
   description:
-    "DNC Weddings — wedding photography that captures your story with clarity and heart.",
+    "DNC Weddings — venčana fotografija koja hvata vašu priču jasno i od srca.",
 };
 
 export default function RootLayout({

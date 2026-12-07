@@ -1,16 +1,24 @@
+"use client";
+
 import Image from "next/image";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
 import { InfiniteSlider } from "@/components/ui/InfiniteSlider";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 type Slide =
-  | { type: "image"; src: string; alt: string; height: string }
+  | {
+      type: "image";
+      src: string;
+      altKey: "sliderAlt1" | "sliderAlt2" | "sliderAlt3";
+      height: string;
+    }
   | { type: "placeholder"; height: string; dimensions: string };
 
 const leftSlides: Slide[] = [
   {
     type: "image",
     src: "/photos/JovanPh-45.jpg",
-    alt: "Bride at a wedding celebration",
+    altKey: "sliderAlt1",
     height: "h-72 md:h-[28rem]",
   },
   {
@@ -21,7 +29,7 @@ const leftSlides: Slide[] = [
   {
     type: "image",
     src: "/photos/JovanPh-737.jpg",
-    alt: "Guests dancing at a wedding reception",
+    altKey: "sliderAlt2",
     height: "h-52 md:h-72",
   },
   {
@@ -40,7 +48,7 @@ const rightSlides: Slide[] = [
   {
     type: "image",
     src: "/photos/JovanPh-509.jpg",
-    alt: "Wedding moment photographed by DNC Weddings",
+    altKey: "sliderAlt3",
     height: "h-64 md:h-96",
   },
   {
@@ -55,7 +63,7 @@ const rightSlides: Slide[] = [
   },
 ];
 
-function SlideCard({ slide }: { slide: Slide }) {
+function SlideCard({ slide, alt }: { slide: Slide; alt?: string }) {
   return (
     <div
       className={`relative w-[42vw] overflow-hidden bg-ink md:w-[31vw] lg:w-[32vw] ${slide.height}`}
@@ -63,7 +71,7 @@ function SlideCard({ slide }: { slide: Slide }) {
       {slide.type === "image" ? (
         <Image
           src={slide.src}
-          alt={slide.alt}
+          alt={alt ?? ""}
           fill
           sizes="(max-width: 768px) 42vw, 320px"
           className="object-cover"
@@ -79,6 +87,8 @@ function SlideCard({ slide }: { slide: Slide }) {
 }
 
 export default function HeroImageSlider() {
+  const { t } = useLanguage();
+
   return (
     <div className="relative flex h-full w-full justify-center gap-3 overflow-hidden bg-background px-3 md:gap-5 md:px-8">
       <InfiniteSlider
@@ -89,7 +99,11 @@ export default function HeroImageSlider() {
         className="h-full md:[&>div]:gap-5"
       >
         {leftSlides.map((slide, index) => (
-          <SlideCard key={`left-${index}`} slide={slide} />
+          <SlideCard
+            key={`left-${index}`}
+            slide={slide}
+            alt={slide.type === "image" ? t(slide.altKey) : undefined}
+          />
         ))}
       </InfiniteSlider>
 
@@ -102,7 +116,11 @@ export default function HeroImageSlider() {
         className="h-full md:[&>div]:gap-5"
       >
         {rightSlides.map((slide, index) => (
-          <SlideCard key={`right-${index}`} slide={slide} />
+          <SlideCard
+            key={`right-${index}`}
+            slide={slide}
+            alt={slide.type === "image" ? t(slide.altKey) : undefined}
+          />
         ))}
       </InfiniteSlider>
 

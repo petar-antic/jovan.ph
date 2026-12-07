@@ -18,18 +18,32 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
+function applyLocale(locale: Locale) {
+  document.documentElement.lang = locale === "sr" ? "sr" : "en";
+  document.title = messages[locale].siteTitle;
+  const description = document.querySelector('meta[name="description"]');
+  if (description) {
+    description.setAttribute("content", messages[locale].siteDescription);
+  }
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("sr");
 
   useEffect(() => {
     const saved = window.localStorage.getItem("locale");
-    if (saved === "sr" || saved === "en") setLocaleState(saved);
+    const next = saved === "sr" || saved === "en" ? saved : "sr";
+    setLocaleState(next);
+    applyLocale(next);
   }, []);
+
+  useEffect(() => {
+    applyLocale(locale);
+  }, [locale]);
 
   const setLocale = (next: Locale) => {
     setLocaleState(next);
     window.localStorage.setItem("locale", next);
-    document.documentElement.lang = next === "sr" ? "sr" : "en";
   };
 
   const value = useMemo(
