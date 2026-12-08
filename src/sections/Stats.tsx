@@ -26,8 +26,8 @@ export default function Stats() {
   const { t } = useLanguage();
 
   return (
-    <section className="bg-background px-5 py-12 text-ink md:px-8 md:py-16 lg:px-10">
-      <div className="grid grid-cols-1 justify-items-center gap-10 md:grid-cols-3 md:gap-8">
+    <section className="bg-background px-5 py-8 text-ink md:px-8 md:py-16 lg:px-10">
+      <div className="grid grid-cols-1 justify-items-center gap-6 md:grid-cols-3 md:gap-8">
         {stats.map((stat, index) => (
           <Reveal
             key={stat.value}

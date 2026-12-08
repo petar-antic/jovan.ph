@@ -46,7 +46,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-ink px-5 py-24 md:px-8 md:py-32"
+      className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-ink px-5 py-14 md:px-8 md:py-32"
     >
       <Image
         src="/photos/JovanPh-45.jpg"

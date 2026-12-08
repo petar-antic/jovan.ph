@@ -17,9 +17,9 @@ export default function Packages() {
   return (
     <section
       id="packages"
-      className="bg-background px-5 py-20 text-ink md:px-8 md:py-28 lg:px-10"
+      className="bg-background px-5 py-12 text-ink md:px-8 md:py-28 lg:px-10"
     >
-      <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-12">
+      <Reveal className="mb-7 flex flex-wrap items-end justify-between gap-6 md:mb-12">
         <div>
           <p className="flex items-center gap-2 text-[9px] uppercase tracking-[0.16em]">
             <span className="size-1 bg-ink" />
@@ -71,7 +71,7 @@ export default function Packages() {
         })}
       </div>
 
-      <div role="tabpanel" className="mt-8 md:mt-10">
+      <div role="tabpanel" className="mt-6 md:mt-10">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={active}
@@ -79,10 +79,10 @@ export default function Packages() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 gap-8 md:grid-cols-[1fr_1.6fr] md:gap-10"
+            className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_1.6fr] md:gap-10"
           >
             <div className="md:sticky md:top-24 md:self-start">
-              <div className="relative aspect-[4/5] overflow-hidden bg-ink">
+              <div className="relative aspect-[4/3] overflow-hidden md:aspect-[4/5] bg-ink">
                 <Image
                   key={current.src}
                   src={current.src}
@@ -103,7 +103,7 @@ export default function Packages() {
                   key={pkg.name}
                   type="button"
                   onClick={() => selectPackage(packageId(current.id, index))}
-                  className="group flex flex-col gap-5 border border-ink/15 p-6 text-left transition-colors hover:border-ink md:p-7"
+                  className="group flex flex-col gap-4 border border-ink/15 p-5 text-left transition-colors hover:border-ink md:p-7"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>

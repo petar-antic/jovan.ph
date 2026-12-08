@@ -17,7 +17,7 @@ export default function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="relative flex min-h-[82vh] flex-col overflow-hidden border-t border-background/10 bg-ink px-5 pt-20 text-background md:px-[26px] md:pt-24">
+    <footer className="relative flex min-h-[82vh] flex-col overflow-hidden border-t border-background/10 bg-ink px-5 pt-14 text-background md:px-[26px] md:pt-24">
       <Reveal className="flex items-start justify-between gap-10">
         <nav className="flex flex-col gap-3">
           {footerLinkKeys.map((link) => (
@@ -42,7 +42,7 @@ export default function Footer() {
         </div>
       </Reveal>
 
-      <div className="mt-auto flex flex-col gap-5 pt-16 text-[8px] uppercase tracking-[0.08em] text-background/35 md:flex-row md:items-center md:justify-center">
+      <div className="mt-auto flex flex-col gap-5 pt-10 text-[8px] uppercase tracking-[0.08em] text-background/35 md:flex-row md:items-center md:justify-center">
         <div className="flex items-center gap-5 text-background/55">
           <a href="#" aria-label="Instagram">
             <FaInstagram className="size-5" />

@@ -66,7 +66,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="bg-background px-5 py-14 text-ink md:px-8 md:py-16 lg:px-10"
+      className="bg-background px-5 py-10 text-ink md:px-8 md:py-16 lg:px-10"
     >
       <Reveal className="mb-6 flex items-end justify-between gap-6 md:mb-8">
         <p className="flex items-center gap-2 text-[9px] uppercase tracking-[0.16em]">

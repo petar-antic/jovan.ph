@@ -55,7 +55,7 @@ export default function Hero({ header }: HeroProps) {
     <section className="relative w-full overflow-hidden bg-background text-ink">
       {header}
 
-      <div className="relative px-5 pb-16 pt-[calc(5rem+150px)] md:px-8 md:pb-24 md:pt-[calc(6rem+150px)] lg:px-10">
+      <div className="relative px-5 pb-8 pt-[calc(5rem+150px)] md:px-8 md:pb-24 md:pt-[calc(6rem+150px)] lg:px-10">
         <motion.h1
           className="-ml-[0.06em] flex items-end whitespace-nowrap text-[clamp(3.4rem,13.5vw,12rem)] font-black uppercase leading-[0.7] tracking-[-0.09em]"
           initial={{ opacity: 0 }}
