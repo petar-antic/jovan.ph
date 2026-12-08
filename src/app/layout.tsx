@@ -15,9 +15,9 @@ const displaySerif = Libre_Bodoni({
 });
 
 export const metadata: Metadata = {
-  title: "DNC Weddings | Venčana fotografija",
+  title: "Jovan Dončić | Venčana fotografija",
   description:
-    "DNC Weddings — venčana fotografija koja hvata vašu priču jasno i od srca.",
+    "Jovan Dončić — venčana fotografija koja hvata vašu priču jasno i od srca.",
 };
 
 export default function RootLayout({

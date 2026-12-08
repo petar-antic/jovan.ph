@@ -66,8 +66,8 @@ export default function Hero({ header }: HeroProps) {
             ease: [0.22, 1, 0.36, 1],
           }}
         >
-          <span className="translate-y-[0.08em]">DNC</span>
-          <span className="ml-[0.08em] translate-y-[0.08em]">Weddings</span>
+          <span className="translate-y-[0.08em]">Jovan</span>
+          <span className="ml-[0.12em] translate-y-[0.08em]">Dončić</span>
         </motion.h1>
 
         <div className="relative mt-3 grid grid-cols-1 items-stretch gap-6 md:mt-4 md:grid-cols-2 md:gap-8 lg:gap-10">

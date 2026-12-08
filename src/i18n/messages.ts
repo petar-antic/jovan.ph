@@ -15,7 +15,7 @@ export const messages = {
     mainNav: "Glavna navigacija",
     mainMenu: "Glavni meni",
     menuNav: "Navigacija menija",
-    homeAria: "DNC Weddings početna",
+    homeAria: "jovan.ph početna",
 
     heroText: "Trenuci koji ostaju zauvek",
     heroImageAlt1: "Mladoženja i mlada u kamenom hodniku",
@@ -52,7 +52,7 @@ export const messages = {
 
     sliderAlt1: "Mlada na venčanoj proslavi",
     sliderAlt2: "Gosti igraju na venčanju",
-    sliderAlt3: "Venčani trenutak u fotografiji DNC Weddings",
+    sliderAlt3: "Venčani trenutak u fotografiji Jovana Dončića",
 
     contactLabel: "Zakazivanje",
     contactTitle: "Kako trenutak postaje deo vaše priče",
@@ -71,9 +71,9 @@ export const messages = {
     footerStories: "Priče",
     footerCollections: "Portfolio",
 
-    siteTitle: "DNC Weddings | Venčana fotografija",
+    siteTitle: "Jovan Dončić | Venčana fotografija",
     siteDescription:
-      "DNC Weddings — venčana fotografija koja hvata vašu priču jasno i od srca.",
+      "Jovan Dončić — venčana fotografija koja hvata vašu priču jasno i od srca.",
   },
   en: {
     contact: "Booking",
@@ -89,7 +89,7 @@ export const messages = {
     mainNav: "Main",
     mainMenu: "Main menu",
     menuNav: "Menu navigation",
-    homeAria: "DNC Weddings home",
+    homeAria: "jovan.ph home",
 
     heroText: "Moments that last forever",
     heroImageAlt1: "Bride and groom in a stone corridor",
@@ -126,7 +126,7 @@ export const messages = {
 
     sliderAlt1: "Bride at a wedding celebration",
     sliderAlt2: "Guests dancing at a wedding reception",
-    sliderAlt3: "Wedding moment photographed by DNC Weddings",
+    sliderAlt3: "Wedding moment photographed by Jovan Dončić",
 
     contactLabel: "Booking",
     contactTitle: "How a moment becomes part of your story",
@@ -145,9 +145,9 @@ export const messages = {
     footerStories: "Stories",
     footerCollections: "Portfolio",
 
-    siteTitle: "DNC Weddings | Wedding Photography",
+    siteTitle: "Jovan Dončić | Wedding Photography",
     siteDescription:
-      "DNC Weddings — wedding photography that captures your story with clarity and heart.",
+      "Jovan Dončić — wedding photography that captures your story with clarity and heart.",
   },
 } as const;
 

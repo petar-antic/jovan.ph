@@ -64,7 +64,7 @@ export default function Footer() {
               aria-hidden={copy === 1}
               className="translate-y-[0.16em] whitespace-nowrap pr-[0.35em] text-[clamp(6.5rem,23vw,21rem)] font-black uppercase leading-[0.7] tracking-[-0.09em]"
             >
-              DNC Weddings
+              Jovan Dončić
             </p>
           ))}
         </div>

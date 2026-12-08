@@ -104,12 +104,12 @@ export default function Header() {
           animate={menuOpen ? "hidden" : "show"}
           variants={fadeUp}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className={`justify-self-start text-2xl font-black tracking-[-0.08em] md:text-3xl ${
+          className={`justify-self-start text-2xl font-black tracking-[-0.05em] md:text-3xl ${
             menuOpen ? "pointer-events-none" : ""
           }`}
           aria-label={t("homeAria")}
         >
-          DNC
+          jovan.ph
         </motion.a>
 
         <nav
