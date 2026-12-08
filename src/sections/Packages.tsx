@@ -6,7 +6,7 @@ import { useState } from "react";
 import Reveal from "@/components/Reveal";
 import { useBooking } from "@/booking/BookingProvider";
 import { useLanguage } from "@/i18n/LanguageProvider";
-import { collections, packageId } from "@/lib/packages";
+import { collections, packageExtras, packageId } from "@/lib/packages";
 
 export default function Packages() {
   const { t, locale } = useLanguage();
@@ -81,7 +81,7 @@ export default function Packages() {
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="grid grid-cols-1 gap-8 md:grid-cols-[1fr_1.6fr] md:gap-10"
           >
-            <div>
+            <div className="md:sticky md:top-24 md:self-start">
               <div className="relative aspect-[4/5] overflow-hidden bg-ink">
                 <Image
                   key={current.src}
@@ -103,23 +103,46 @@ export default function Packages() {
                   key={pkg.name}
                   type="button"
                   onClick={() => selectPackage(packageId(current.id, index))}
-                  className="group flex flex-col justify-between gap-4 border border-ink/15 p-6 text-left transition-colors hover:border-ink sm:flex-row sm:items-start md:p-7"
+                  className="group flex flex-col gap-5 border border-ink/15 p-6 text-left transition-colors hover:border-ink md:p-7"
                 >
-                  <div className="max-w-md">
-                    <h3 className="text-xl font-normal tracking-[-0.035em] md:text-2xl">
-                      {pkg.name}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-ink/60">
-                      {pkg.desc}
-                    </p>
-                  </div>
-                  <div className="shrink-0 sm:text-right">
-                    <p className="text-[10px] uppercase tracking-[0.14em] transition-transform group-hover:translate-x-1">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h3 className="text-xl font-normal tracking-[-0.035em] md:text-2xl">
+                        {pkg.name}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-ink/60">
+                        {pkg.desc}
+                      </p>
+                    </div>
+                    <p className="shrink-0 pt-1.5 text-[10px] uppercase tracking-[0.14em] transition-transform group-hover:translate-x-1">
                       {t("packagesSelect")} →
                     </p>
                   </div>
+
+                  <ul className="grid gap-2 border-t border-ink/10 pt-5 text-[13px] leading-relaxed text-ink/75">
+                    {pkg.features.map((feature) => (
+                      <li key={feature} className="flex gap-3">
+                        <span className="mt-[0.6em] size-1 shrink-0 bg-ink" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {pkg.note ? (
+                    <p className="text-xs leading-relaxed text-ink/55">
+                      {pkg.note}
+                    </p>
+                  ) : null}
                 </button>
               ))}
+
+              <p className="mt-2 text-xs leading-relaxed text-ink/60">
+                <span className="uppercase tracking-[0.12em] text-ink">
+                  {packageExtras[locale].title}
+                </span>
+                <br />
+                {packageExtras[locale].text}
+              </p>
             </div>
           </motion.div>
         </AnimatePresence>

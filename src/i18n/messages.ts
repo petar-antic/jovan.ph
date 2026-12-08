@@ -24,7 +24,7 @@ export const messages = {
     services: "Portfolio",
     viewMore: "Pogledaj više",
     serviceWeddings: "Venčanja",
-    serviceDebut: "Rođendan punoletstvo",
+    serviceDebut: "Punoletstva",
     serviceFirstBirthdays: "Prvi rođendani",
     serviceCorporate: "Korpo eventi",
 
@@ -90,7 +90,7 @@ export const messages = {
     services: "Portfolio",
     viewMore: "View more",
     serviceWeddings: "Weddings",
-    serviceDebut: "Debut birthday",
+    serviceDebut: "18th birthdays",
     serviceFirstBirthdays: "First birthdays",
     serviceCorporate: "Corporate events",
 
