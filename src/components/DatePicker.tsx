@@ -12,6 +12,8 @@ type DatePickerProps = {
   placeholder: string;
   prevLabel: string;
   nextLabel: string;
+  required?: boolean;
+  onChange?: (value: string) => void;
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -40,6 +42,8 @@ export default function DatePicker({
   placeholder,
   prevLabel,
   nextLabel,
+  required,
+  onChange,
 }: DatePickerProps) {
   const today = useMemo(() => {
     const now = new Date();
@@ -128,7 +132,16 @@ export default function DatePicker({
         </svg>
       </button>
 
-      <input type="hidden" name={name} value={value} />
+      {/* Mirrors the value into the form and drives native "required" validation. */}
+      <input
+        name={name}
+        value={value}
+        required={required}
+        onChange={() => {}}
+        tabIndex={-1}
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 h-px w-full opacity-0"
+      />
 
       <AnimatePresence>
         {open ? (
@@ -193,6 +206,7 @@ export default function DatePicker({
                     aria-pressed={isSelected}
                     onClick={() => {
                       setValue(iso);
+                      onChange?.(iso);
                       setOpen(false);
                     }}
                     className={`mx-auto flex size-9 items-center justify-center tabular-nums transition-colors disabled:text-ink/20 ${

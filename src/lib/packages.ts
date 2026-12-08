@@ -18,6 +18,28 @@ export const formatPrice = (price: number, locale: Locale) =>
     maximumFractionDigits: 0,
   }).format(price);
 
+/** `price: null` means "price on request". */
+export const addOns: {
+  id: string;
+  label: Record<Locale, string>;
+  price: number | null;
+}[] = [
+  { id: "drone", label: { sr: "Dron", en: "Drone" }, price: 50 },
+  {
+    id: "photobook",
+    label: { sr: "Foto book", en: "Photo book" },
+    price: null,
+  },
+  {
+    id: "qr",
+    label: {
+      sr: "QR kod sa fotografijama na licu mesta",
+      en: "On-site QR code with photos",
+    },
+    price: 50,
+  },
+];
+
 export const packageExtras: Record<Locale, { title: string; text: string }> = {
   sr: {
     title: "Dodatne opcije za sve pakete",

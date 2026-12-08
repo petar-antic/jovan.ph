@@ -2,17 +2,30 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
+import { useState } from "react";
 import { useBooking } from "@/booking/BookingProvider";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import DatePicker from "@/components/DatePicker";
 import { fieldClass, labelClass } from "@/components/fieldStyles";
 import Reveal from "@/components/Reveal";
+import MultiSelect from "@/components/MultiSelect";
 import Select from "@/components/Select";
-import { collections, formatPrice, packageId } from "@/lib/packages";
+import { addOns, collections, formatPrice, packageId } from "@/lib/packages";
 
 export default function Contact() {
   const { t, locale } = useLanguage();
   const { packageId: selectedId, setPackageId } = useBooking();
+
+  const [fields, setFields] = useState({
+    names: "",
+    phone: "",
+    location: "",
+    message: "",
+    date: "",
+  });
+  const setField = (key: keyof typeof fields, value: string) =>
+    setFields((prev) => ({ ...prev, [key]: value }));
+  const [addOnIds, setAddOnIds] = useState<string[]>([]);
 
   const [selectedCollectionId, selectedIndex] = selectedId.split(":");
   const selectedCollection = collections.find(
@@ -20,6 +33,15 @@ export default function Contact() {
   );
   const selectedPackage =
     selectedCollection?.packages[locale][Number(selectedIndex)];
+
+  const chosenAddOns = addOns.filter((a) => addOnIds.includes(a.id));
+  const addOnsTotal = chosenAddOns.reduce((sum, a) => sum + (a.price ?? 0), 0);
+  const hasOnRequest = chosenAddOns.some((a) => a.price === null);
+  const total = selectedPackage ? selectedPackage.price + addOnsTotal : 0;
+  const isComplete =
+    Object.values(fields).every((value) => value.trim() !== "") &&
+    Boolean(selectedPackage);
+  const hasAddOns = chosenAddOns.length > 0;
 
   return (
     <section
@@ -53,12 +75,26 @@ export default function Contact() {
         >
           <label>
             <span className={labelClass}>{t("contactNames")}</span>
-            <input type="text" name="names" required className={fieldClass} />
+            <input
+              type="text"
+              name="names"
+              required
+              value={fields.names}
+              onChange={(e) => setField("names", e.target.value)}
+              className={fieldClass}
+            />
           </label>
 
           <label>
             <span className={labelClass}>{t("contactPhone")}</span>
-            <input type="tel" name="phone" required className={fieldClass} />
+            <input
+              type="tel"
+              name="phone"
+              required
+              value={fields.phone}
+              onChange={(e) => setField("phone", e.target.value)}
+              className={fieldClass}
+            />
           </label>
 
           <div className="md:col-span-2">
@@ -116,13 +152,36 @@ export default function Contact() {
             </AnimatePresence>
           </div>
 
+          <div className="md:col-span-2">
+            <span id="booking-addons-label" className={labelClass}>
+              {t("bookingAddOns")}
+            </span>
+            <MultiSelect
+              name="addOns"
+              labelId="booking-addons-label"
+              values={addOnIds}
+              onChange={setAddOnIds}
+              placeholder={t("bookingAddOnsPlaceholder")}
+              options={addOns.map((a) => ({
+                value: a.id,
+                label: a.label[locale],
+                hint:
+                  a.price === null
+                    ? t("bookingOnRequest")
+                    : `+${formatPrice(a.price, locale)}`,
+              }))}
+            />
+          </div>
+
           <div>
             <span id="booking-date-label" className={labelClass}>
               {t("contactDate")}
             </span>
             <DatePicker
               name="weddingDate"
+              onChange={(date) => setField("date", date)}
               labelId="booking-date-label"
+              required
               locale={locale === "sr" ? "sr-Latn" : "en-GB"}
               placeholder={t("datePlaceholder")}
               prevLabel={t("calendarPrev")}
@@ -132,19 +191,33 @@ export default function Contact() {
 
           <label>
             <span className={labelClass}>{t("contactLocation")}</span>
-            <input type="text" name="location" className={fieldClass} />
+            <input
+              type="text"
+              name="location"
+              required
+              value={fields.location}
+              onChange={(e) => setField("location", e.target.value)}
+              className={fieldClass}
+            />
           </label>
 
           <label className="md:col-span-2">
             <span className={labelClass}>{t("contactMessageLabel")}</span>
             <textarea
               name="message"
+              required
+              value={fields.message}
+              onChange={(e) => setField("message", e.target.value)}
               placeholder={t("contactMessage")}
               className="mt-1.5 min-h-20 w-full resize-y border border-ink/15 bg-transparent px-3 py-3 text-xs outline-none transition-colors placeholder:text-ink/35 focus:border-ink"
             />
           </label>
 
-          <div className="flex min-h-12 items-center justify-between gap-6 md:col-span-2">
+          <p className="text-[10px] leading-relaxed text-ink/60 md:col-span-2">
+            {t("bookingRequiredNote")}
+          </p>
+
+          <div className="flex min-h-[4.5rem] items-center justify-between gap-6 md:col-span-2">
             <div aria-live="polite">
               <AnimatePresence mode="wait" initial={false}>
                 {selectedPackage ? (
@@ -156,18 +229,37 @@ export default function Contact() {
                     transition={{ duration: 0.25 }}
                   >
                     <p className="text-[9px] uppercase tracking-[0.14em] text-ink/60">
-                      {t("bookingPrice")}
+                      {hasAddOns ? t("bookingTotal") : t("bookingPrice")}
                     </p>
                     <p className="mt-1 text-2xl tracking-[-0.03em]">
-                      {formatPrice(selectedPackage.price, locale)}
+                      {formatPrice(total, locale)}
+                      {hasOnRequest ? (
+                        <span className="ml-2 text-xs tracking-normal text-ink/60">
+                          +{" "}
+                          {addOns
+                            .find((a) => a.price === null)!
+                            .label[locale].toLowerCase()}{" "}
+                          ({t("bookingOnRequest")})
+                        </span>
+                      ) : null}
                     </p>
+                    {hasAddOns ? (
+                      <p className="mt-1 text-[10px] text-ink/55">
+                        {t("bookingPackageLine")}{" "}
+                        {formatPrice(selectedPackage.price, locale)}
+                        {addOnsTotal > 0
+                          ? ` + ${t("bookingAddOnsLine")} ${formatPrice(addOnsTotal, locale)}`
+                          : ""}
+                      </p>
+                    ) : null}
                   </motion.div>
                 ) : null}
               </AnimatePresence>
             </div>
             <button
               type="submit"
-              className="h-10 bg-ink px-6 text-[9px] uppercase tracking-[0.14em] text-background transition-opacity hover:opacity-80"
+              disabled={!isComplete}
+              className="h-10 bg-ink px-6 text-[9px] uppercase tracking-[0.14em] text-background transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:opacity-30"
             >
               {t("contactSubmit")}
             </button>
