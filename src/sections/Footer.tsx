@@ -62,7 +62,7 @@ export default function Footer() {
             <p
               key={copy}
               aria-hidden={copy === 1}
-              className="translate-y-[0.16em] whitespace-nowrap pr-[0.35em] text-[clamp(6.5rem,23vw,21rem)] font-black uppercase leading-[0.7] tracking-[-0.09em]"
+              className="whitespace-nowrap pr-[0.35em] pt-[0.25em] text-[clamp(6.5rem,23vw,21rem)] font-black uppercase leading-[0.74] tracking-[-0.09em]"
             >
               Jovan Dončić
             </p>
