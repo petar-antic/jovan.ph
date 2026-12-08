@@ -54,7 +54,7 @@ export default function Hero({ header }: HeroProps) {
 
         <div className="relative grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 md:gap-8 lg:gap-10 md:mt-24 lg:mt-32">
           <motion.div
-            className="pointer-events-none absolute bottom-full left-1/2 mb-2 aspect-[2/1] w-64 -translate-x-1/2 md:mb-4 md:w-80 lg:w-[26rem]"
+            className="pointer-events-none absolute bottom-full left-1/2 mb-6 aspect-[2/1] w-64 -translate-x-1/2 md:mb-12 md:w-80 lg:w-[26rem]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
