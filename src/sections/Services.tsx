@@ -18,7 +18,6 @@ const services: {
   { titleKey: "serviceWeddings", src: "/photos/JovanPh-152.JPG" },
   { titleKey: "serviceDebut", src: "/photos/JovanPh-155.JPG" },
   { titleKey: "serviceFirstBirthdays", src: "/photos/JovanPh-115.JPG" },
-  { titleKey: "serviceCorporate", src: "/photos/JovanPh-124.jpg" },
 ];
 
 function ServiceCard({
@@ -96,7 +95,7 @@ export default function Services() {
         ))}
       </div>
 
-      {/* Desktop: two full cards + split column */}
+      {/* Desktop: three equal cards */}
       <div className="hidden grid-cols-3 items-stretch gap-2 md:grid lg:gap-3">
         <ServiceCard
           onOpen={setOpen}
@@ -111,22 +110,13 @@ export default function Services() {
           delay={0.1}
           className="aspect-[3/4]"
         />
-        <div className="flex h-full flex-col gap-2 lg:gap-3">
-          <ServiceCard
-            onOpen={setOpen}
-            title={t("serviceFirstBirthdays")}
-            src="/photos/JovanPh-115.JPG"
-            delay={0.2}
-            className="min-h-0 flex-1"
-          />
-          <ServiceCard
-            onOpen={setOpen}
-            title={t("serviceCorporate")}
-            src="/photos/JovanPh-124.jpg"
-            delay={0.3}
-            className="min-h-0 flex-[0.9]"
-          />
-        </div>
+        <ServiceCard
+          onOpen={setOpen}
+          title={t("serviceFirstBirthdays")}
+          src="/photos/JovanPh-115.JPG"
+          delay={0.2}
+          className="aspect-[3/4]"
+        />
       </div>
       {open ? (
         <Gallery

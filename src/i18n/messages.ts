@@ -25,7 +25,6 @@ export const messages = {
     serviceWeddings: "Venčanja",
     serviceDebut: "Punoletstva",
     serviceFirstBirthdays: "Prvi rođendani",
-    serviceCorporate: "Korpo eventi",
 
     statsWeddings1: "venčanja",
     statsWeddings2: "završeno",
@@ -98,7 +97,6 @@ export const messages = {
     serviceWeddings: "Weddings",
     serviceDebut: "18th birthdays",
     serviceFirstBirthdays: "First birthdays",
-    serviceCorporate: "Corporate events",
 
     statsWeddings1: "weddings",
     statsWeddings2: "completed",
