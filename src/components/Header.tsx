@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { FaInstagram, FaLinkedinIn } from "react-icons/fa";
@@ -104,12 +105,20 @@ export default function Header() {
           animate={menuOpen ? "hidden" : "show"}
           variants={fadeUp}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className={`justify-self-start text-2xl font-black tracking-[-0.05em] md:text-3xl ${
+          className={`justify-self-start ${
             menuOpen ? "pointer-events-none" : ""
           }`}
           aria-label={t("homeAria")}
         >
-          jovan.ph
+          {/* Black logo inverted to white; mix-blend-difference flips it on light backgrounds. */}
+          <Image
+            src="/jovanph-logo-black.svg"
+            alt=""
+            width={535}
+            height={146}
+            priority
+            className="h-7 w-auto invert md:h-9"
+          />
         </motion.a>
 
         <nav
