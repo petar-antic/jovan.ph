@@ -17,6 +17,7 @@ export const messages = {
     menuNav: "Navigacija menija",
     homeAria: "jovan.ph početna",
 
+    heroText: "Trenuci koji se pamte",
     heroImageAlt1: "Mladoženja i mlada u kamenom hodniku",
     heroImageAlt2: "Mladoženja i mlada čela uz čelo",
 
@@ -90,6 +91,7 @@ export const messages = {
     menuNav: "Menu navigation",
     homeAria: "jovan.ph home",
 
+    heroText: "Moments worth remembering",
     heroImageAlt1: "Bride and groom in a stone corridor",
     heroImageAlt2: "Bride and groom with foreheads touching",
 

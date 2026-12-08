@@ -1,8 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import { Parisienne } from "next/font/google";
 import { motion } from "motion/react";
 import { useLanguage } from "@/i18n/LanguageProvider";
+
+const quoteFont = Parisienne({
+  weight: "400",
+  subsets: ["latin", "latin-ext"],
+});
 
 type HeroProps = {
   header: React.ReactNode;
@@ -49,28 +55,10 @@ export default function Hero({ header }: HeroProps) {
     <section className="relative w-full overflow-hidden bg-background text-ink">
       {header}
 
-      <div className="relative px-5 pb-8 pt-[calc(4.5rem+90px)] md:px-8 md:pb-24 md:pt-[calc(5rem+100px)] lg:px-10">
-        <motion.h1
-          className="w-full md:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-2.5rem)/2)]"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{
-            duration: 0.8,
-            delay: 0,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-        >
-          <Image
-            src="/jovanph-logo-black.svg"
-            alt="jovan.ph"
-            width={535}
-            height={146}
-            priority
-            className="h-auto w-full"
-          />
-        </motion.h1>
+      <div className="relative px-5 pb-8 pt-[calc(4.5rem+70px)] md:px-8 md:pb-24 md:pt-[calc(5rem+70px)] lg:px-10">
+        <h1 className="sr-only">jovan.ph</h1>
 
-        <div className="relative mt-0 grid grid-cols-1 items-stretch gap-6 md:mt-0 md:grid-cols-2 md:gap-8 lg:gap-10">
+        <div className="relative grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 md:gap-8 lg:gap-10">
           <BlackFrame
             delay={0}
             className="aspect-[3/5] w-full"
@@ -80,7 +68,20 @@ export default function Hero({ header }: HeroProps) {
             }}
           />
 
-          <div className="flex h-full flex-col gap-5 md:gap-6 md:pt-24 lg:pt-32">
+          <div className="flex h-full flex-col gap-5 md:gap-6">
+            <motion.p
+              className={`${quoteFont.className} shrink-0 self-start text-left text-5xl leading-tight text-ink md:mt-[0.1em] md:text-6xl lg:text-7xl`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{
+                duration: 0.8,
+                delay: 0.2,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              {t("heroText")}
+            </motion.p>
+
             <BlackFrame
               delay={0.25}
               className="min-h-[18rem] w-full flex-1 md:min-h-0"
